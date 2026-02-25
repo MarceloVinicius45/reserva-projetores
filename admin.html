@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administrador - Reserva de Projetores IEMA</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="./medio.css"> 
+    
+    <!-- Firebase SDKs (CDN) - Versão compat -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="profile-header">
+            <span class="profile-badge admin">🛠 Administrador</span>
+            <a href="index.html" class="logout-btn">Sair</a>
+        </div>
+
+        <h1>📊 Painel Administrativo</h1>
+        <div class="subtitle">Gerenciamento de Reservas</div>
+
+        <!-- Estatísticas -->
+        <div class="admin-stats" id="adminStats"></div>
+
+        <!-- Calendário -->
+        <div class="calendar-nav">
+            <button id="prevMonth" disabled>← Mês Anterior</button>
+            <h3 id="currentMonthYear"></h3>
+            <button id="nextMonth">Próximo Mês →</button>
+        </div>
+
+        <div id="calendar" class="calendar"></div>
+
+        <!-- Grade de horários -->
+        <div id="selectedDateInfo" class="selected-date-info">
+            Clique em uma data para gerenciar reservas
+        </div>
+
+        <div id="scheduleContainer" class="schedule-container" style="display: none;">
+            <h2 id="selectedDateTitle"></h2>
+            
+            <div class="break-info">
+                ⏸ Intervalos: 09:10 - 09:30 | 15:05 - 15:20<br>
+                🍽 Almoço: 12:00 - 13:30
+            </div>
+
+            <div id="scheduleGrid" class="schedule-grid"></div>
+        </div>
+
+        <div id="message" class="message"></div>
+
+        <div class="footer">
+            <p>📅 Sistema IEMA - Reserva de Projetores</p>
+        </div>
+    </div>
+
+    <!-- Scripts (ordem correta) -->
+    <script src="firebase-config.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Inicializar quando a página carregar
+        document.addEventListener('DOMContentLoaded', function() {
+            if (typeof inicializarAdmin === 'function') {
+                inicializarAdmin();
+            } else {
+                console.error('Função inicializarAdmin não encontrada!');
+            }
+        });
+    </script>
+</body>
+</html>

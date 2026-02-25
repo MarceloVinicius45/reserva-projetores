@@ -1,0 +1,694 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+    background: linear-gradient(145deg, #0f172a 0%, #1e293b 100%);
+    min-height: 100vh;
+    padding: 24px;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Efeito de fundo com partículas */
+body::before {
+    content: '';
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    background: radial-gradient(circle at 20% 50%, rgba(79, 70, 229, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(6, 182, 212, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 32px;
+    padding: 32px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    position: relative;
+    z-index: 1;
+}
+
+h1 {
+    color: #0f172a;
+    margin-bottom: 8px;
+    text-align: center;
+    font-size: 2.8em;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, #4f46e5, #06b6d4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.subtitle {
+    text-align: center;
+    color: #64748b;
+    margin-bottom: 32px;
+    font-size: 1.2em;
+    font-weight: 500;
+}
+
+/* Tela de seleção de perfil */
+.profile-selection {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.profile-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+}
+
+.profile-btn {
+    background: white;
+    border: none;
+    padding: 40px 30px;
+    border-radius: 28px;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.2);
+    width: 300px;
+    text-decoration: none;
+    display: block;
+    color: inherit;
+    position: relative;
+    overflow: hidden;
+}
+
+.profile-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(145deg, rgba(255,255,255,0.3), rgba(255,255,255,0));
+    transform: translateY(-100%);
+    transition: transform 0.6s;
+}
+
+.profile-btn:hover::before {
+    transform: translateY(0);
+}
+
+.profile-btn:hover {
+    transform: translateY(-12px) scale(1.02);
+    box-shadow: 0 30px 60px -15px rgba(79, 70, 229, 0.4);
+}
+
+.profile-btn.professor {
+    border-top: 6px solid #4f46e5;
+    background: linear-gradient(145deg, #ffffff, #f8fafc);
+}
+
+.profile-btn.admin {
+    border-top: 6px solid #dc2626;
+    background: linear-gradient(145deg, #ffffff, #f8fafc);
+}
+
+.profile-icon {
+    font-size: 90px;
+    margin-bottom: 24px;
+    filter: drop-shadow(0 10px 15px rgba(0,0,0,0.1));
+}
+
+.profile-btn h2 {
+    color: #0f172a;
+    margin-bottom: 12px;
+    font-size: 2em;
+    font-weight: 700;
+}
+
+.profile-btn p {
+    color: #475569;
+    line-height: 1.7;
+    font-size: 1.1em;
+}
+
+/* Header com identificação do perfil */
+.profile-header {
+    background: rgba(241, 245, 249, 0.8);
+    backdrop-filter: blur(10px);
+    padding: 16px 24px;
+    border-radius: 20px;
+    margin-bottom: 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid rgba(255,255,255,0.5);
+}
+
+.profile-badge {
+    padding: 10px 24px;
+    border-radius: 40px;
+    font-weight: 600;
+    color: white;
+    font-size: 1.1em;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.profile-badge.professor {
+    background: linear-gradient(135deg, #4f46e5, #818cf8);
+}
+
+.profile-badge.admin {
+    background: linear-gradient(135deg, #dc2626, #ef4444);
+}
+
+.logout-btn {
+    background: linear-gradient(135deg, #1e293b, #0f172a);
+    color: white;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 40px;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.logout-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    background: linear-gradient(135deg, #0f172a, #020617);
+}
+
+/* Área do professor */
+.professor-input {
+    background: linear-gradient(145deg, #f8fafc, #f1f5f9);
+    padding: 28px;
+    border-radius: 24px;
+    margin-bottom: 28px;
+    border: 1px solid rgba(255,255,255,0.8);
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.02), 0 10px 20px -10px rgba(0,0,0,0.1);
+}
+
+.professor-input label {
+    display: block;
+    margin-bottom: 12px;
+    font-weight: 600;
+    color: #334155;
+    font-size: 1.1em;
+}
+
+.professor-input input {
+    width: 100%;
+    max-width: 450px;
+    padding: 16px 20px;
+    border: 2px solid #e2e8f0;
+    border-radius: 18px;
+    font-size: 16px;
+    transition: all 0.3s;
+    background: white;
+    box-shadow: 0 4px 6px -2px rgba(0,0,0,0.05);
+}
+
+.professor-input input:focus {
+    outline: none;
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+    transform: translateY(-1px);
+}
+
+/* Navegação do calendário */
+.calendar-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+    background: rgba(255,255,255,0.5);
+    padding: 16px 20px;
+    border-radius: 60px;
+    backdrop-filter: blur(5px);
+}
+
+.calendar-nav button {
+    background: linear-gradient(135deg, #4f46e5, #818cf8);
+    color: white;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 40px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    transition: all 0.3s;
+    box-shadow: 0 4px 15px rgba(79, 70, 229, 0.3);
+    letter-spacing: 0.3px;
+}
+
+.calendar-nav button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(79, 70, 229, 0.4);
+}
+
+.calendar-nav button:disabled {
+    background: linear-gradient(135deg, #cbd5e1, #94a3b8);
+    box-shadow: none;
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.calendar-nav h3 {
+    font-size: 1.6em;
+    color: #0f172a;
+    font-weight: 700;
+    text-transform: capitalize;
+}
+
+/* Calendário */
+.calendar {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 12px;
+    margin-bottom: 32px;
+    background: rgba(255,255,255,0.3);
+    padding: 20px;
+    border-radius: 28px;
+    backdrop-filter: blur(5px);
+}
+
+.calendar-header {
+    text-align: center;
+    font-weight: 600;
+    padding: 14px;
+    background: linear-gradient(135deg, #4f46e5, #818cf8);
+    color: white;
+    border-radius: 16px;
+    font-size: 1em;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 10px rgba(79, 70, 229, 0.2);
+}
+
+.calendar-day {
+    border: none;
+    padding: 18px 8px;
+    text-align: center;
+    cursor: pointer;
+    border-radius: 18px;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    background: white;
+    font-weight: 500;
+    color: #1e293b;
+    font-size: 1.1em;
+    box-shadow: 0 4px 6px -2px rgba(0,0,0,0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.calendar-day::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(79, 70, 229, 0.1);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.calendar-day:hover::before {
+    width: 200px;
+    height: 200px;
+}
+
+.calendar-day:hover:not(.empty):not(.past) {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 12px 20px -8px rgba(79, 70, 229, 0.4);
+    background: linear-gradient(145deg, #ffffff, #f8fafc);
+}
+
+.calendar-day.today {
+    background: linear-gradient(135deg, #4f46e5, #818cf8);
+    color: white;
+    font-weight: 700;
+    box-shadow: 0 8px 20px rgba(79, 70, 229, 0.4);
+}
+
+.calendar-day.today::after {
+    content: '✨';
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    font-size: 12px;
+}
+
+.calendar-day.past {
+    background: #f1f5f9;
+    color: #94a3b8;
+    cursor: not-allowed;
+    text-decoration: line-through;
+    opacity: 0.7;
+    box-shadow: none;
+}
+
+.calendar-day.empty {
+    background: transparent;
+    border: none;
+    cursor: default;
+    box-shadow: none;
+}
+
+.calendar-day.selected {
+    background: linear-gradient(135deg, #4f46e5, #818cf8);
+    color: white;
+    transform: scale(1.05);
+    box-shadow: 0 12px 25px rgba(79, 70, 229, 0.5);
+    font-weight: 700;
+}
+
+/* Grade de horários */
+.schedule-container {
+    margin-top: 32px;
+    overflow-x: auto;
+    border-radius: 24px;
+    background: rgba(255,255,255,0.5);
+    padding: 20px;
+    backdrop-filter: blur(5px);
+}
+
+.schedule-grid {
+    display: grid;
+    grid-template-columns: 140px repeat(8, 1fr);
+    gap: 10px;
+    min-width: 1000px;
+}
+
+.grid-header {
+    background: linear-gradient(135deg, #1e293b, #0f172a);
+    color: white;
+    padding: 16px 8px;
+    text-align: center;
+    font-weight: 600;
+    border-radius: 16px;
+    font-size: 0.95em;
+    letter-spacing: 0.3px;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+}
+
+.time-slot {
+    background: linear-gradient(145deg, #f8fafc, #f1f5f9);
+    padding: 16px 8px;
+    text-align: center;
+    font-weight: 600;
+    border-radius: 14px;
+    color: #334155;
+    font-size: 0.95em;
+    border: 1px solid rgba(255,255,255,0.8);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.02);
+}
+
+.reservation-cell {
+    border: none;
+    padding: 16px 8px;
+    text-align: center;
+    border-radius: 14px;
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s;
+    backdrop-filter: blur(5px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+}
+
+.reservation-cell.free {
+    background: linear-gradient(145deg, #dcfce7, #bbf7d0);
+    border: 1px solid #86efac;
+}
+
+.reservation-cell.free:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 20px -8px rgba(34, 197, 94, 0.3);
+}
+
+.reservation-cell.occupied {
+    background: linear-gradient(145deg, #fee2e2, #fecaca);
+    border: 1px solid #fca5a5;
+}
+
+.reservation-cell button {
+    background: linear-gradient(135deg, #4f46e5, #818cf8);
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    width: 90%;
+    transition: all 0.3s;
+    box-shadow: 0 4px 10px rgba(79, 70, 229, 0.2);
+    letter-spacing: 0.3px;
+}
+
+.reservation-cell button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 15px rgba(79, 70, 229, 0.3);
+}
+
+.reservation-cell button.remove-btn {
+    background: linear-gradient(135deg, #dc2626, #ef4444);
+    box-shadow: 0 4px 10px rgba(220, 38, 38, 0.2);
+}
+
+.reservation-cell button.remove-btn:hover {
+    background: linear-gradient(135deg, #b91c1c, #dc2626);
+    box-shadow: 0 8px 15px rgba(220, 38, 38, 0.3);
+}
+
+.teacher-name {
+    font-weight: 700;
+    color: #7f1d1d;
+    font-size: 13px;
+    background: rgba(255,255,255,0.5);
+    padding: 4px 10px;
+    border-radius: 40px;
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255,255,255,0.8);
+}
+
+.break-info {
+    background: linear-gradient(145deg, #fef9c3, #fef08a);
+    padding: 20px 24px;
+    border-radius: 20px;
+    margin: 24px 0;
+    border: 1px solid #fde047;
+    color: #854d0e;
+    font-weight: 500;
+    line-height: 1.8;
+    box-shadow: 0 8px 15px -6px rgba(250, 204, 21, 0.2);
+}
+
+.selected-date-info {
+    background: linear-gradient(145deg, #f1f5f9, #e2e8f0);
+    padding: 40px;
+    border-radius: 28px;
+    margin: 30px 0;
+    text-align: center;
+    color: #475569;
+    font-size: 1.2em;
+    font-weight: 500;
+    border: 2px dashed #94a3b8;
+}
+
+/* Mensagens */
+.message {
+    padding: 18px 24px;
+    border-radius: 18px;
+    margin: 24px 0;
+    display: none;
+    text-align: center;
+    font-weight: 600;
+    font-size: 1.1em;
+    animation: slideIn 0.3s ease-out;
+    box-shadow: 0 10px 25px -8px rgba(0,0,0,0.2);
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateY(-20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.message.success {
+    background: linear-gradient(145deg, #dcfce7, #bbf7d0);
+    color: #166534;
+    border: 1px solid #86efac;
+}
+
+.message.error {
+    background: linear-gradient(145deg, #fee2e2, #fecaca);
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+}
+
+.footer {
+    margin-top: 40px;
+    text-align: center;
+    color: #64748b;
+    font-size: 0.95em;
+    font-weight: 500;
+    padding: 20px;
+    border-top: 2px solid #e2e8f0;
+}
+
+/* Estatísticas para admin */
+.admin-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+    margin: 28px 0;
+}
+
+.stat-card {
+    background: linear-gradient(145deg, #ffffff, #f8fafc);
+    padding: 28px 20px;
+    border-radius: 24px;
+    text-align: center;
+    box-shadow: 0 15px 30px -12px rgba(0,0,0,0.15);
+    border: 1px solid rgba(255,255,255,0.8);
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, #4f46e5, #06b6d4);
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 25px 40px -15px rgba(79, 70, 229, 0.3);
+}
+
+.stat-number {
+    font-size: 2.8em;
+    font-weight: 800;
+    background: linear-gradient(135deg, #4f46e5, #06b6d4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.2;
+}
+
+.stat-label {
+    color: #475569;
+    margin-top: 8px;
+    font-size: 1.1em;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    body {
+        padding: 12px;
+    }
+    
+    .container {
+        padding: 20px;
+    }
+    
+    h1 {
+        font-size: 2em;
+    }
+    
+    .profile-btn {
+        width: 100%;
+        padding: 30px 20px;
+    }
+    
+    .calendar-nav {
+        flex-direction: column;
+        gap: 15px;
+        border-radius: 30px;
+        padding: 20px;
+    }
+    
+    .calendar-nav button {
+        width: 100%;
+    }
+    
+    .calendar {
+        gap: 6px;
+        padding: 12px;
+    }
+    
+    .calendar-day {
+        padding: 12px 4px;
+        font-size: 0.9em;
+    }
+    
+    .admin-stats {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Animações adicionais */
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.02);
+    }
+}
+
+.calendar-day.today {
+    animation: pulse 2s infinite;
+}
+
+/* Scrollbar personalizada */
+::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #4f46e5, #818cf8);
+    border-radius: 10px;
+    border: 3px solid #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #4338ca, #6366f1);
+}

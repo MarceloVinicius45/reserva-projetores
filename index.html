@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professor - Reserva de Projetores IEMA</title>
+    <link rel="stylesheet" href="style.css">
+     <link rel="stylesheet" href="./medio.css"> 
+    <!-- Firebase SDKs -->
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="profile-header">
+            <span class="profile-badge professor">👨‍🏫 Professor</span>
+            <a href="index.html" class="logout-btn">Sair</a>
+        </div>
+
+        <h1>📽 Reserva de Projetores</h1>
+        <div class="subtitle">Área do Professor</div>
+
+       
+         <div class="professor-input">
+    <label for="professorName">Digite seu nome para reservar:</label>
+    <input type="text" id="professorName" placeholder="Ex: Maria Silva" value=""> 
+</div>
+
+        <!-- Calendário -->
+        <div class="calendar-nav">
+            <button id="prevMonth" disabled>← Mês Anterior</button>
+            <h3 id="currentMonthYear"></h3>
+            <button id="nextMonth">Próximo Mês →</button>
+        </div>
+
+        <div id="calendar" class="calendar"></div>
+
+        <!-- Grade de horários -->
+        <div id="selectedDateInfo" class="selected-date-info">
+            Clique em uma data válida para ver as reservas
+        </div>
+
+        <div id="scheduleContainer" class="schedule-container" style="display: none;">
+            <h2 id="selectedDateTitle"></h2>
+            
+            <div class="break-info">
+                ⏸ Intervalos: 09:10 - 09:30 | 15:05 - 15:20<br>
+                🍽 Almoço: 12:00 - 13:30<br>
+                ⚠️ Estes períodos não podem ser reservados
+            </div>
+
+            <div id="scheduleGrid" class="schedule-grid"></div>
+        </div>
+
+        <div id="message" class="message"></div>
+
+        <div class="footer">
+            <p>📅 Sistema IEMA - Reserva de Projetores</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            inicializarProfessor();
+        });
+    </script>
+    
+</body>
+</html>

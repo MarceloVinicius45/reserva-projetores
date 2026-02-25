@@ -1,0 +1,347 @@
+/* ==================== ESTILOS PARA CELULAR ==================== */
+@media screen and (max-width: 768px) {
+    /* Container principal */
+    .container {
+        padding: 15px;
+        margin: 10px;
+        border-radius: 20px;
+    }
+
+    /* Títulos */
+    h1 {
+        font-size: 1.8em;
+        margin-bottom: 5px;
+    }
+
+    .subtitle {
+        font-size: 1em;
+        margin-bottom: 20px;
+    }
+
+    /* Header do perfil */
+    .profile-header {
+        padding: 12px 15px;
+        margin-bottom: 20px;
+    }
+
+    .profile-badge {
+        padding: 6px 12px;
+        font-size: 0.9em;
+    }
+
+    .logout-btn {
+        padding: 6px 15px;
+        font-size: 0.9em;
+    }
+
+    /* Input do professor */
+    .professor-input {
+        padding: 15px;
+        margin-bottom: 20px;
+    }
+
+    .professor-input label {
+        font-size: 0.95em;
+    }
+
+    .professor-input input {
+        padding: 12px;
+        font-size: 16px; /* Evita zoom automático no iOS */
+    }
+
+    /* Navegação do calendário */
+    .calendar-nav {
+        flex-direction: column;
+        gap: 10px;
+        padding: 12px;
+    }
+
+    .calendar-nav button {
+        width: 100%;
+        padding: 12px;
+        font-size: 1em;
+    }
+
+    .calendar-nav h3 {
+        font-size: 1.3em;
+        order: -1; /* Coloca o mês por cima */
+    }
+
+    /* Calendário */
+    .calendar {
+        gap: 5px;
+        padding: 10px;
+    }
+
+    .calendar-header {
+        padding: 8px 5px;
+        font-size: 0.8em;
+    }
+
+    .calendar-day {
+        padding: 12px 5px;
+        font-size: 0.9em;
+    }
+
+    /* Grade de horários - Rolagem horizontal */
+    .schedule-container {
+        padding: 10px;
+        margin-top: 20px;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch; /* Rolagem suave no iOS */
+    }
+
+    .schedule-grid {
+        min-width: 800px; /* Mantém largura para rolagem */
+    }
+
+    .grid-header {
+        padding: 12px 5px;
+        font-size: 0.85em;
+    }
+
+    .time-slot {
+        padding: 12px 5px;
+        font-size: 0.85em;
+    }
+
+    .reservation-cell {
+        padding: 12px 5px;
+        min-height: 70px;
+    }
+
+    .reservation-cell button {
+        padding: 6px 8px;
+        font-size: 11px;
+    }
+
+    .teacher-name {
+        font-size: 11px;
+        padding: 3px 6px;
+    }
+
+    /* Break info */
+    .break-info {
+        padding: 12px;
+        font-size: 0.9em;
+        line-height: 1.5;
+    }
+
+    /* Selected date info */
+    .selected-date-info {
+        padding: 20px;
+        font-size: 1em;
+    }
+
+    /* Mensagens */
+    .message {
+        padding: 12px;
+        font-size: 0.95em;
+        margin: 15px 0;
+    }
+
+    /* Estatísticas admin */
+    .admin-stats {
+        gap: 12px;
+        margin: 15px 0;
+    }
+
+    .stat-card {
+        padding: 15px;
+    }
+
+    .stat-number {
+        font-size: 2em;
+    }
+
+    .stat-label {
+        font-size: 0.9em;
+    }
+
+    /* Footer */
+    .footer {
+        margin-top: 20px;
+        padding: 15px;
+        font-size: 0.85em;
+    }
+}
+
+/* ==================== CELULARES PEQUENOS (até 480px) ==================== */
+@media screen and (max-width: 480px) {
+    .container {
+        padding: 10px;
+    }
+
+    h1 {
+        font-size: 1.5em;
+    }
+
+    .calendar-day {
+        padding: 8px 3px;
+        font-size: 0.85em;
+    }
+
+    .calendar-header {
+        padding: 6px 3px;
+        font-size: 0.75em;
+    }
+
+    .profile-badge {
+        font-size: 0.8em;
+        padding: 4px 10px;
+    }
+
+    .logout-btn {
+        padding: 4px 12px;
+        font-size: 0.8em;
+    }
+
+    .professor-input input {
+        font-size: 14px;
+    }
+
+    .stat-number {
+        font-size: 1.8em;
+    }
+}
+
+/* ==================== AJUSTES PARA TOUCH ==================== */
+@media (hover: none) and (pointer: coarse) {
+    /* Aumenta área de toque dos botões */
+    .calendar-day,
+    .profile-btn,
+    .logout-btn,
+    .calendar-nav button,
+    .reservation-cell button {
+        min-height: 44px; /* Tamanho mínimo recomendado para toque */
+    }
+
+    /* Remove efeitos hover em dispositivos touch */
+    .calendar-day:hover:not(.empty):not(.past) {
+        transform: none;
+    }
+
+    .profile-btn:hover {
+        transform: none;
+    }
+
+    /* Feedback visual de toque */
+    .calendar-day:active,
+    .profile-btn:active,
+    .logout-btn:active,
+    .calendar-nav button:active,
+    .reservation-cell button:active {
+        opacity: 0.7;
+        transform: scale(0.98);
+    }
+}
+
+/* ==================== MODO RETRATO/PAISAGEM ==================== */
+@media screen and (max-height: 600px) and (orientation: landscape) {
+    .container {
+        padding: 10px;
+    }
+
+    h1 {
+        font-size: 1.5em;
+        margin-bottom: 5px;
+    }
+
+    .profile-selection {
+        padding: 20px;
+    }
+
+    .profile-buttons {
+        gap: 15px;
+        margin-top: 20px;
+    }
+
+    .profile-btn {
+        padding: 20px;
+    }
+
+    .profile-icon {
+        font-size: 50px;
+        margin-bottom: 10px;
+    }
+
+    .calendar {
+        gap: 5px;
+    }
+
+    .calendar-day {
+        padding: 8px 3px;
+    }
+}
+
+/* ==================== MELHORIAS DE USABILIDADE ==================== */
+
+/* Prevenir zoom em inputs no iOS */
+input[type="text"],
+input[type="number"],
+select,
+textarea {
+    font-size: 16px !important;
+}
+
+/* Melhorar rolagem */
+.schedule-container {
+    scrollbar-width: thin;
+    scrollbar-color: #4f46e5 #e2e8f0;
+}
+
+.schedule-container::-webkit-scrollbar {
+    height: 6px;
+}
+
+.schedule-container::-webkit-scrollbar-track {
+    background: #e2e8f0;
+    border-radius: 3px;
+}
+
+.schedule-container::-webkit-scrollbar-thumb {
+    background: #4f46e5;
+    border-radius: 3px;
+}
+
+/* Ajustes para evitar overflow */
+img,
+svg,
+video,
+canvas,
+audio,
+iframe,
+embed,
+object {
+    max-width: 100%;
+}
+
+/* Melhorar legibilidade em telas pequenas */
+body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+/* Ajustes para o calendário em telas muito pequenas */
+@media screen and (max-width: 360px) {
+    .calendar-day {
+        padding: 6px 2px;
+        font-size: 0.8em;
+    }
+
+    .calendar-header {
+        padding: 4px 2px;
+        font-size: 0.7em;
+    }
+
+    .grid-header {
+        font-size: 0.75em;
+        padding: 8px 3px;
+    }
+
+    .time-slot {
+        font-size: 0.75em;
+        padding: 8px 3px;
+    }
+}
