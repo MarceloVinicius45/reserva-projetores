@@ -386,11 +386,12 @@ h1 {
     backdrop-filter: blur(5px);
 }
 
+/* Grade de horários - DEPOIS (10 projetores) - ALTERE PARA: */
 .schedule-grid {
     display: grid;
-    grid-template-columns: 140px repeat(8, 1fr);
+    grid-template-columns: 140px repeat(10, 1fr);  /* Mudou de 8 para 10 */
     gap: 10px;
-    min-width: 1000px;
+    min-width: 1200px;  /* Aumentei para caber 10 colunas */
 }
 
 .grid-header {
@@ -689,6 +690,42 @@ h1 {
     border: 3px solid #f1f5f9;
 }
 
+
+/* Estilo para células bloqueadas (projetor 8 fora de sexta) */
+.reservation-cell.blocked {
+    background: linear-gradient(145deg, #e0e0e0, #b0b0b0);
+    color: #555;
+    cursor: not-allowed;
+    border: 1px solid #999;
+}
+
+.reservation-cell.blocked span {
+    font-size: 12px;
+    font-weight: bold;
+    color: #333;
+    background: rgba(255,255,255,0.3);
+    padding: 4px 8px;
+    border-radius: 12px;
+}
+
+.reservation-cell.blocked:hover {
+    transform: none;
+    box-shadow: none;
+}
+
 ::-webkit-scrollbar-thumb:hover {
     background: linear-gradient(135deg, #4338ca, #6366f1);
 }
+
+.credit {
+    margin-top: 10px;
+    font-size: 0.9em;
+    color: #94a3b8;
+    font-style: italic;
+}
+
+.credit strong {
+    color: #4f46e5;
+    font-weight: 700;
+}
+

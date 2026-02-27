@@ -91,8 +91,9 @@
         -webkit-overflow-scrolling: touch; /* Rolagem suave no iOS */
     }
 
+    /* ✅ CORRIGIDO: Agora com largura para 10 projetores */
     .schedule-grid {
-        min-width: 800px; /* Mantém largura para rolagem */
+        min-width: 1100px; /* Aumentado de 800px para 1100px para caber 10 projetores */
     }
 
     .grid-header {
@@ -202,6 +203,11 @@
 
     .stat-number {
         font-size: 1.8em;
+    }
+
+    /* ✅ ADICIONADO: Ajuste para grade em telas muito pequenas */
+    .schedule-grid {
+        min-width: 1000px; /* Mantém a rolagem horizontal para 10 projetores */
     }
 }
 
@@ -335,13 +341,14 @@ body {
         font-size: 0.7em;
     }
 
+    /* ✅ ADICIONADO: Ajuste para os cabeçalhos da grade */
     .grid-header {
-        font-size: 0.75em;
-        padding: 8px 3px;
+        font-size: 0.7em;
+        padding: 6px 2px;
     }
 
     .time-slot {
-        font-size: 0.75em;
-        padding: 8px 3px;
+        font-size: 0.7em;
+        padding: 6px 2px;
     }
 }

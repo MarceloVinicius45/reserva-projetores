@@ -11,11 +11,20 @@ const HORARIOS = [
     { id: 9, descricao: '16:10 - 17:00' }
 ];
 
-const PROJETORES = [1, 2, 3, 4, 5, 6, 7, 8];
+const PROJETORES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 const DIAS_SEMANA = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
 
 // ==================== ESTADO GLOBAL ====================
 let reservas = [];
+let ultimaAtualizacao = 0;              // ← ADICIONE ESTA LINHA
+const TEMPO_CACHE = 300000;               // ← ADICIONE ESTA LINHA
+
+// ==================== FUNÇÃO PARA VERIFICAR SE É SEXTA-FEIRA ====================
+function isSextaFeira(dataStr) {
+    const data = new Date(dataStr + 'T12:00:00');
+    const diaSemana = data.getDay(); // 0 = Dom, 1 = Seg, 2 = Ter, 3 = Qua, 4 = Qui, 5 = Sex, 6 = Sáb
+    return diaSemana === 5;
+}
 
 // ==================== UTILITÁRIOS ====================
 function formatarData(data) {
@@ -63,9 +72,17 @@ function mostrarMensagem(texto, tipo) {
 
 // ==================== FUNÇÕES DO FIREBASE ====================
 
-// Carregar reservas
+// Carregar reservas com CACHE
 async function carregarReservas() {
+    // ✅ USA CACHE se tiver dados e não expirou
+    if (Date.now() - ultimaAtualizacao < TEMPO_CACHE && reservas.length > 0) {
+        console.log('📦 Usando cache local');
+        return reservas;
+    }
+    
+    // ✅ Busca do Firebase (cache expirou ou não tem dados)
     try {
+        console.log('🔄 Buscando do Firebase...');
         const querySnapshot = await db.collection("reservas").get();
         reservas = [];
         querySnapshot.forEach((doc) => {
@@ -74,6 +91,7 @@ async function carregarReservas() {
                 ...doc.data()
             });
         });
+        ultimaAtualizacao = Date.now();  // ← ATUALIZA O TIMESTAMP
         console.log(`✅ ${reservas.length} reservas carregadas`);
     } catch (error) {
         console.error("❌ Erro ao carregar:", error);
@@ -225,6 +243,7 @@ async function renderizarGradeProfessor() {
         `Reservas para ${formatarDataBR(professorDataSelecionada)}`;
     
     const professorNome = document.getElementById('professorName')?.value || '';
+    const ehSexta = isSextaFeira(professorDataSelecionada);
     
     let html = '<div class="grid-header">Horário</div>';
     PROJETORES.forEach(p => {
@@ -249,10 +268,20 @@ async function renderizarGradeProfessor() {
                 content = `<div class="teacher-name">${reserva.professor}</div>`;
             } else {
                 cellClass += ' free';
-                content = `<span>📽 Livre</span>`;
                 
-                if (professorNome.trim() && isDataFutura(professorDataSelecionada)) {
-                    content += `<button onclick="reservarProfessor(${horario.id}, ${projetor})">📝 Reservar</button>`;
+                // ⚠️ REGRA: Projetor 8 só disponível na SEXTA-FEIRA
+                if (projetor === 8 && !ehSexta) {
+                    // Projetor 8 em dia que NÃO é sexta → BLOQUEADO
+                    content = `<span>🔒 Prof Ribinha </span>`;
+                    cellClass += ' blocked';
+                } else {
+                    // Todos os outros projetores (1-7, 9, 10) → DISPONÍVEIS SEMPRE
+                    // E projetor 8 também disponível na sexta
+                    content = `<span>📽 Livre</span>`;
+                    
+                    if (professorNome.trim() && isDataFutura(professorDataSelecionada)) {
+                        content += `<button onclick="reservarProfessor(${horario.id}, ${projetor})">📝 Reservar</button>`;
+                    }
                 }
             }
             
@@ -292,6 +321,9 @@ window.reservarProfessor = async function(horarioId, projetorNum) {
             projetor: projetorNum, 
             professor: professorNome 
         });
+        
+        // ✅ ZERA O CACHE PARA FORÇAR ATUALIZAÇÃO NA PRÓXIMA BUSCA
+        ultimaAtualizacao = 0;
         
         renderizarGradeProfessor();
         mostrarMensagem('Reserva realizada!', 'success');
@@ -413,6 +445,8 @@ async function renderizarGradeAdmin() {
     document.getElementById('selectedDateTitle').textContent = 
         `Gerenciar reservas para ${formatarDataBR(adminDataSelecionada)}`;
     
+    const ehSexta = isSextaFeira(adminDataSelecionada);
+    
     let html = '<div class="grid-header">Horário</div>';
     PROJETORES.forEach(p => {
         html += `<div class="grid-header">Projetor ${p}</div>`;
@@ -437,7 +471,14 @@ async function renderizarGradeAdmin() {
                 content += `<button onclick="removerReserva('${reserva.id}')" class="remove-btn">🗑 Remover</button>`;
             } else {
                 cellClass += ' free';
-                content = `<span>📽 Livre</span>`;
+                
+                // ⚠️ REGRA: Projetor 8 só disponível na SEXTA-FEIRA (também para admin)
+                if (projetor === 8 && !ehSexta) {
+                    content = `<span>🔒 Só sexta</span>`;
+                    cellClass += ' blocked';
+                } else {
+                    content = `<span>📽 Livre</span>`;
+                }
             }
             
             html += `<div class="${cellClass}">${content}</div>`;
@@ -453,6 +494,10 @@ window.removerReserva = async function(reservaId) {
         try {
             await removerReservaFirebase(reservaId);
             reservas = reservas.filter(r => r.id !== reservaId);
+            
+            // ✅ ZERA O CACHE PARA FORÇAR ATUALIZAÇÃO
+            ultimaAtualizacao = 0;
+            
             renderizarGradeAdmin();
             atualizarEstatisticas();
             mostrarMensagem('Reserva removida!', 'success');
